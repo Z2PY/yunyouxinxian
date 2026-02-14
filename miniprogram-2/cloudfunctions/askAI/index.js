@@ -8,10 +8,10 @@ cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
 // 1. 设置 API 地址 
 // 截图给的是 Base URL，我们需要在后面加上 /chat/completions 才能对话
-const API_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"; //deekseek:https://api.deepseek.com/chat/completions
+pass
 
 // 2. 设置 API Key (去阿里云百炼后台复制 sk- 开头的 Key)
-const API_KEY = "sk-a6995cf5fe40442eac4f626bdc2c29b7"; //deekseek:sk-e2f5f994ec5c48fa802633c1c6b42f9e
+pass
 
 // ---------------- 配置结束 ----------------
 
