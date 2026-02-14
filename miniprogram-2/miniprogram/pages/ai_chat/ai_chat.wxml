@@ -1,0 +1,47 @@
+<!-- pages/ai_chat/ai_chat.wxml -->
+<view class="container">
+  <!-- 聊天内容区域 -->
+  <scroll-view class="chat-list" scroll-y="true" scroll-into-view="{{scrollTarget}}" scroll-with-animation="true">
+    
+    <!-- 遍历消息列表 -->
+    <block wx:for="{{msgList}}" wx:key="index">
+      
+      <!-- AI的消息 (左侧) -->
+      <view class="chat-item left" wx:if="{{item.role === 'ai'}}" id="msg-{{index}}">
+        <image class="avatar" src="{{aiAvatar}}" mode="aspectFill"></image> <!-- 请在images文件夹放一个机器人头像 -->
+        <view class="bubble ai-bubble">
+          <text user-select="true">{{item.content}}</text>
+        </view>
+      </view>
+
+      <!-- 用户的消息 (右侧) -->
+      <view class="chat-item right" wx:if="{{item.role === 'user'}}" id="msg-{{index}}">
+        <view class="bubble user-bubble">
+          <text user-select="true">{{item.content}}</text>
+        </view>
+        <image class="avatar" src="{{userAvatar}}" mode="aspectFill"></image>
+      </view>
+
+    </block>
+
+    <!-- 加载中动画 -->
+    <view class="loading-wrap" wx:if="{{isLoading}}">
+      <view class="dot-flashing"></view>
+    </view>
+    
+    <!-- 占位符，用于滚动到底部 -->
+    <view id="bottom-pad" style="height: 120rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部输入框 -->
+  <view class="footer">
+    <input class="input-box" 
+           type="text" 
+           value="{{inputVal}}" 
+           bindinput="onInput" 
+           bindconfirm="sendMsg" 
+           placeholder="问问新县哪里好玩..." 
+           confirm-type="send"/>
+    <button class="send-btn" bindtap="sendMsg" disabled="{{isLoading || !inputVal}}">发送</button>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+/* 
+此文件为开发者工具生成，生成时间: 2026/1/22下午5:10:59
+使用方法：
+在 vr_view.wxss 文件末尾引入样式
+```
+@import "./vr_view-wxa-auto-dark.wxss";
+```
+ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+    }
+}

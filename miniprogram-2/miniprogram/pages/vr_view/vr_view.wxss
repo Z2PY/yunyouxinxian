@@ -1,0 +1,2 @@
+/* pages/vr_view/vr_view.wxss */
+@import 'vr_view-wxa-auto-dark.wxss'

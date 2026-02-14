@@ -1,0 +1,105 @@
+/* pages/profile/profile.wxss */
+page {
+  background-color: #f7f7f7;
+}
+
+.container {
+  padding: 0;
+}
+
+/* 1. 头部区域 */
+.header-section {
+  width: 100%;
+  height: 320rpx;
+  background-color: #d32f2f; /* 红色背景 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.8);
+  margin-bottom: 20rpx;
+  background-color: #fff;
+}
+
+.nickname {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+/* 2. 新的标题栏 (左对齐) */
+.section-title {
+  background: #fff;
+  padding: 30rpx;        /* 上下左右留白 */
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  border-bottom: 1rpx solid #f0f0f0;
+  text-align: left;      /* 👈 关键：强制左对齐 */
+  margin-bottom: 0;      /* 紧贴下面的列表 */
+  
+  /* 如果你想让红线装饰出现在文字下方，可以用伪元素，这里保持简洁风格 */
+}
+
+/* 3. 菜单列表 */
+.menu-list {
+  background: #fff;
+  padding: 0 30rpx;
+  width: 100%;           /* 确保占满宽度 */
+  box-sizing: border-box; /* 防止padding撑大 */
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 110rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 20rpx;
+}
+
+.item-left text {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.arrow {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.share-btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 1;
+}

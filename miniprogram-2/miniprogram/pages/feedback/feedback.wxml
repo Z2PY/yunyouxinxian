@@ -1,0 +1,90 @@
+<!-- pages/feedback/feedback.wxml -->
+<!-- 给最外层加一个 bindtap，点击空白处取消评论模式 -->
+<view class="container" bindtap="cancelReply">
+
+<!-- 1. 顶部社区标题栏 -->
+<view class="community-header">
+  <image src="/images/tab_feed_active.png" class="header-icon"></image>
+  <text class="header-title">云上新县社区</text>
+</view>
+
+<!-- 2. 帖子列表区域 -->
+<scroll-view scroll-y class="post-list">
+  <!-- 加入 catchtap="true" 防止点击卡片也触发取消回复 -->
+  <block wx:for="{{postList}}" wx:key="id">
+    <view class="post-card" catchtap="true">
+      
+      <view class="user-info">
+        <image src="{{item.avatar}}" class="avatar"></image>
+        <view class="user-meta">
+          <text class="nickname">{{item.nickname}}</text>
+          <text class="time">{{item.time}}</text>
+        </view>
+      </view>
+
+      <view class="post-content">
+        <text class="text">{{item.content}}</text>
+        <view class="img-grid" wx:if="{{item.images.length > 0}}">
+          <image src="{{item.images[0]}}" mode="aspectFill" class="post-img"></image>
+        </view>
+      </view>
+
+      <!-- 👇👇👇 修改：互动栏 👇👇👇 -->
+      <view class="post-footer">
+        <!-- 评论按钮：点击触发 tapComment -->
+        <view class="action-item" catchtap="tapComment" data-id="{{item.id}}" data-user="{{item.nickname}}">
+          <image src="https://img.icons8.com/ios/50/666666/comments.png" class="action-icon"></image>
+          <text>{{item.commentCount}}</text>
+        </view>
+        
+        <!-- 点赞按钮：点击触发 toggleLike -->
+        <view class="action-item" catchtap="toggleLike" data-index="{{index}}">
+          <!-- 根据 isLiked 切换红心/灰心 -->
+          <image wx:if="{{item.isLiked}}" src="https://img.icons8.com/color/48/like--v3.png" class="action-icon"></image>
+          <image wx:else src="https://img.icons8.com/ios/50/666666/good-quality--v1.png" class="action-icon"></image>
+          <text class="{{item.isLiked ? 'liked-text' : ''}}">{{item.likeCount}}</text>
+        </view>
+      </view>
+
+      <!-- 评论回复区 -->
+      <view class="comment-section" wx:if="{{item.comments.length > 0}}">
+        <view class="comment-item" wx:for="{{item.comments}}" wx:key="unique" wx:for-item="subItem">
+          <text class="comment-user">{{subItem.user}}：</text>
+          <text class="comment-text">{{subItem.text}}</text>
+        </view>
+      </view>
+
+    </view>
+  </block>
+  <view style="height: 250rpx;"></view>
+</scroll-view>
+
+<!-- 3. 底部固定发布栏 (catchtap防止点击这里取消输入) -->
+<view class="bottom-bar" catchtap="true">
+  
+  <view class="preview-layer" wx:if="{{tempImage}}">
+    <image src="{{tempImage}}" mode="aspectFill" class="preview-img"></image>
+    <view class="close-btn" bindtap="deleteImage">×</view>
+  </view>
+  
+  <view class="input-row">
+    <view class="input-wrapper">
+      <!-- 👇 绑定 focus 和 placeholder -->
+      <input class="input-box" 
+             placeholder="{{placeholder}}" 
+             bindinput="onInput" 
+             value="{{inputValue}}" 
+             focus="{{inputFocus}}" 
+             confirm-type="send"
+             bindconfirm="submit"/> <!-- 键盘回车发送 -->
+      
+      <!-- 只有在发帖模式下(replyId为空)才显示选图按钮 -->
+      <image wx:if="{{!replyId}}" src="https://img.icons8.com/ios/50/666666/image.png" class="upload-icon" bindtap="chooseImage"></image>
+    </view>
+    
+    <!-- 按钮文字根据状态变化 -->
+    <button class="send-btn" bindtap="submit">{{replyId ? '发送' : '发布'}}</button>
+  </view>
+</view>
+
+</view>

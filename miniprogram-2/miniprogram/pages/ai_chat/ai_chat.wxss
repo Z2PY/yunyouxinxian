@@ -1,0 +1,175 @@
+/* pages/ai_chat/ai_chat.wxss */
+page {
+  background-color: #f5f5f5;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-list {
+  flex: 1;
+  padding: 20rpx;
+  box-sizing: border-box;
+  overflow-y: scroll;
+}
+
+.chat-item {
+  display: flex;
+  margin-bottom: 30rpx;
+  align-items: flex-start;
+}
+
+.chat-item.left {
+  flex-direction: row;
+}
+
+.chat-item.right {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  
+  border-radius: 50%; /* 50% 就是正圆形，10rpx 是圆角方形 */
+  
+  background-color: #fff; /* 把背景改成白色，去掉灰底 */
+  margin-right: 0; /* 修正可能的边距问题 */
+}
+
+.bubble {
+  max-width: 65%;
+  padding: 20rpx 25rpx;
+  border-radius: 10rpx;
+  font-size: 30rpx;
+  line-height: 1.5;
+  position: relative;
+  word-wrap: break-word;
+}
+
+/* AI 气泡颜色：白色 */
+.ai-bubble {
+  background-color: #fff;
+  margin-left: 20rpx;
+  border: 1px solid #e0e0e0;
+}
+
+/* 用户 气泡颜色：红色（符合新县红色旅游主题） */
+.user-bubble {
+  background-color: #d32f2f;
+  color: #fff;
+  margin-right: 20rpx;
+}
+
+/* 底部输入栏 */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110rpx;
+  background-color: #f9f9f9;
+  border-top: 1px solid #eaeaea;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.input-box {
+  flex: 1;
+  height: 72rpx;
+  background-color: #fff;
+  border-radius: 36rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+  border: 1px solid #ddd;
+}
+
+.send-btn {
+  width: 140rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  background-color: #d32f2f;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 36rpx;
+  padding: 0;
+}
+
+.send-btn[disabled] {
+  background-color: #ffcccc;
+  color: #fff;
+}
+
+/* 简单的打字机loading动画 */
+.loading-wrap {
+  margin-left: 120rpx;
+  margin-bottom: 20rpx;
+}
+.dot-flashing {
+  position: relative;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 5px;
+  background-color: #999;
+  animation: dot-flashing 1s infinite linear alternate;
+  animation-delay: 0.5s;
+}
+.dot-flashing::before, .dot-flashing::after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  top: 0;
+}
+.dot-flashing::before {
+  left: -15rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 5px;
+  background-color: #999;
+  animation: dot-flashing 1s infinite alternate;
+  animation-delay: 0s;
+}
+.dot-flashing::after {
+  left: 15rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 5px;
+  background-color: #999;
+  animation: dot-flashing 1s infinite alternate;
+  animation-delay: 1s;
+}
+
+@keyframes dot-flashing {
+  0% { background-color: #999; }
+  100% { background-color: #d32f2f; }
+}
+
+/* 悬浮返回按钮样式 */
+.float-back-btn {
+  position: fixed;
+  left: 20rpx;
+  /* top由js控制，防止挡住状态栏，默认给个值防止js没跑通 */
+  top: 80rpx; 
+  width: 60rpx;
+  height: 60rpx;
+  background: rgba(0,0,0,0.4); /* 半透明黑色背景 */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999; /* 保证在最上层 */
+}
+
+.back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}

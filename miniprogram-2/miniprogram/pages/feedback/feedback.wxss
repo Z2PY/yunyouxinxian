@@ -1,0 +1,273 @@
+/* pages/feedback/feedback.wxss */
+page {
+  background-color: #f6f7f9; /* 浅灰底色 */
+}
+
+.container {
+  padding: 0;
+  padding-bottom: 0;
+}
+
+/* 1. 顶部标题栏 */
+.community-header {
+  background: #fff;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  border-bottom: 1rpx solid #eee;
+}
+
+.header-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 15rpx;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 2. 帖子列表 */
+.post-list {
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.post-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.02);
+}
+
+/* 用户信息 */
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: #eee;
+  margin-right: 20rpx;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.time {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* 内容区域 */
+.post-content {
+  margin-bottom: 20rpx;
+}
+
+.text {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.post-img {
+  width: 240rpx; /* 控制图片大小，仿截图 */
+  height: 240rpx;
+  border-radius: 12rpx;
+  margin-top: 15rpx;
+  background: #f0f0f0;
+}
+
+/* 底部互动栏 */
+.post-footer {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  margin-right: 40rpx;
+}
+
+.action-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 10rpx;
+}
+
+.action-item text {
+  font-size: 26rpx;
+  color: #666;
+}
+.like-num { color: #d32f2f !important; }
+
+/* 评论回复区 (灰色背景) */
+.comment-section {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.comment-item {
+  font-size: 26rpx;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+}
+.comment-item:last-child { margin-bottom: 0; }
+
+.comment-user {
+  color: #555;
+  font-weight: bold;
+}
+
+.comment-text {
+  color: #666;
+}
+
+/* 3. 底部固定发布栏 (修改后) */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  /* 👇 修改：这里改成 column，因为可能要显示预览图 */
+  display: flex;
+  flex-direction: column; 
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05);
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom); /* 适配全面屏底部 */
+}
+
+/* 新增：预览图层样式 */
+.preview-layer {
+  width: 100%;
+  padding: 20rpx 30rpx 0; /* 上左右内边距 */
+  box-sizing: border-box;
+  position: relative;
+}
+
+.preview-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 12rpx;
+  background-color: #f0f0f0;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10rpx;
+  left: 135rpx; /* 在图片右侧一点点 */
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 34rpx;
+  font-size: 24rpx;
+}
+
+/* 新增：输入行容器 */
+.input-row {
+  width: 100%;
+  padding: 20rpx 30rpx; /* 恢复原来的 padding */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* 下面的样式保持不变，只是层级结构变了 */
+.input-wrapper {
+  flex: 1;
+  background: #f5f5f5;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  margin-right: 20rpx;
+}
+
+.input-box {
+  flex: 1;
+  font-size: 28rpx;
+  height: 100%;
+}
+
+.upload-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-left: 15rpx;
+}
+
+.send-btn {
+  background: #00acec;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 40rpx;
+  padding: 0 40rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  margin: 0;
+}
+
+.input-wrapper {
+  flex: 1;
+  background: #f5f5f5;
+  height: 80rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  margin-right: 20rpx;
+}
+
+.input-box {
+  flex: 1;
+  font-size: 28rpx;
+  height: 100%;
+}
+
+.upload-icon {
+  width: 44rpx;
+  height: 44rpx;
+  margin-left: 15rpx;
+}
+
+.send-btn {
+  background: #00acec; /* 截图里的蓝色风格 */
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: bold;
+  border-radius: 40rpx;
+  padding: 0 40rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  margin: 0;
+}
+/* 点赞后的红色数字 */
+.liked-text {
+  color: #d32f2f !important;
+  font-weight: bold;
+}

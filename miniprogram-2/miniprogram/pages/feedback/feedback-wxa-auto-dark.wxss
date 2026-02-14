@@ -1,0 +1,43 @@
+/* 
+此文件为开发者工具生成，生成时间: 2026/1/22下午5:10:21
+使用方法：
+在 feedback.wxss 文件末尾引入样式
+```
+@import "./feedback-wxa-auto-dark.wxss";
+```
+ */
+
+@media (prefers-color-scheme: dark) {
+    page {
+        background: rgb(25, 25, 25);
+    }
+
+    .form-box {
+        background: rgb(17, 17, 17);
+    }
+
+    .input-area {
+        background: rgb(22, 22, 22);
+    }
+
+    .submit-btn {
+        background: rgb(240, 77, 68);
+        color: rgb(17, 17, 17);
+    }
+
+    .msg-title {
+        color: rgb(168, 168, 168);
+    }
+
+    .msg-card {
+        background: rgb(17, 17, 17);
+    }
+
+    .user {
+        color: rgb(99, 99, 99);
+    }
+
+    .msg-body {
+        color: rgb(209, 209, 209);
+    }
+}
